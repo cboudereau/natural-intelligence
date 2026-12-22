@@ -193,6 +193,10 @@ The marketplace entry tracks the default branch, so the marketplace repository n
 - `ni:orchestrator`: removed; it only shipped in 2.7.0. The plugin ships skills and their worker agents, and works without it.
 - `plan`, `ni:implementer`: the main thread runs the autopilot loop and answers `blocked`; no orchestrator role any more.
 
+### 2.7.0
+
+- `ni:orchestrator`: new main-thread agent; started with `claude --agent ni:orchestrator`, it holds the conversation with delegation tools only, routes every read, edit, command, and review to a subagent, and keeps one receipt row per worker.
+
 ### 2.6.0
 
 - `code-review`: every review ends with a verdict line. `bug`, `risk`, and own threads still open are mandatory; `nit` and `q` are optional. `approve` when nothing mandatory is left, `changes required` with the list otherwise.
