@@ -190,7 +190,7 @@ The marketplace entry tracks the default branch, so the marketplace repository n
 
 ### 2.8.0
 
-- `ni:orchestrator`: removed; it only shipped in 2.7.0. Orchestrating sessions is the job of a separate application, Sawyer. The plugin ships skills and their worker agents, and works without it.
+- `ni:orchestrator`: removed; it only shipped in 2.7.0. The plugin ships skills and their worker agents, and works without it.
 - `plan`, `ni:implementer`: the main thread runs the autopilot loop and answers `blocked`; no orchestrator role any more.
 
 ### 2.6.0
