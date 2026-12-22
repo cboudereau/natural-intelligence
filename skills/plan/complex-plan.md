@@ -23,13 +23,13 @@ Everything else (exploring the codebase, drafting documents, building the domain
 
 ## Delegation model
 
-This route is **explicitly orchestrated** — do not run every phase inline on the main thread. The main agent is the **orchestrator**: it stays responsive to the human, holds a small context, and delegates heavy work to subagents. Prescribe delegation; do not rely on it emerging.
+This route is **explicitly delegated** — do not run every phase inline on the main thread. The main thread stays responsive to the human, holds a small context, and delegates heavy work to subagents. Prescribe delegation; do not rely on it emerging.
 
-- **Phase 4a (Analysis)** — fan out read-only `Explore` subagents **in parallel**, one per axis (domain model, build/test/lint commands, interfaces/contracts, dependencies, existing patterns). Each burns its own context and returns structured findings; the orchestrator synthesizes the `## Analysis` section.
+- **Phase 4a (Analysis)** — fan out read-only `Explore` subagents **in parallel**, one per axis (domain model, build/test/lint commands, interfaces/contracts, dependencies, existing patterns). Each burns its own context and returns structured findings; the main thread synthesizes the `## Analysis` section.
 - **Phases 2–3 (Design/ADRs)** — for a genuinely contested decision, spawn parallel agents arguing each viable option (judge panel), then synthesize the ADR. For simple decisions, draft inline.
-- **Phase 5 (Implementation)** — the orchestrator runs a **per-task subagent loop** (one fresh-context `ni:implementer` per task), monitors, re-runs checkpoints, and surfaces gaps — it does **not** implement inline. (Optionally accelerated by Dynamic Workflows where available — see Phase 5.)
+- **Phase 5 (Implementation)** — the main thread runs a **per-task subagent loop** (one fresh-context `ni:implementer` per task), monitors, re-runs checkpoints, and surfaces gaps — it does **not** implement inline. (Optionally accelerated by Dynamic Workflows where available — see Phase 5.)
 
-**Why this matters**: an orchestrator that does everything inline fills its own context, triggers compaction, and loses the thread. Delegation keeps the orchestrator thin (so it rarely compacts) and gives each unit of work a fresh context (so no single window carries the whole job). This is what restores the "listen to the human while monitoring ongoing work" behavior.
+**Why this matters**: a main thread that does everything inline fills its own context, triggers compaction, and loses the thread. Delegation keeps the main thread thin (so it rarely compacts) and gives each unit of work a fresh context (so no single window carries the whole job). This is what restores the "listen to the human while monitoring ongoing work" behavior.
 
 ## Structure
 
@@ -183,7 +183,7 @@ Phase 4 has three sub-phases that must be completed in order.
 
 Before writing any task, explore the codebase to ground the plan in reality.
 
-**Delegate this — do not explore inline.** Fan out read-only `Explore` or `ni:investigator` subagents **in parallel**, one per axis below. Findings follow the [`evidence-based-analysis`](../evidence-based-analysis/SKILL.md) skill: every claim cites `file:line`. Each returns structured findings; the orchestrator synthesizes them into the `## Analysis` section of TASKS.md (see template below for format). Parallel exploration keeps the orchestrator's context small and shortens wall-clock time. Axes (one subagent each):
+**Delegate this — do not explore inline.** Fan out read-only `Explore` or `ni:investigator` subagents **in parallel**, one per axis below. Findings follow the [`evidence-based-analysis`](../evidence-based-analysis/SKILL.md) skill: every claim cites `file:line`. Each returns structured findings; the main thread synthesizes them into the `## Analysis` section of TASKS.md (see template below for format). Parallel exploration keeps the main thread's context small and shortens wall-clock time. Axes (one subagent each):
 
 - **Build & test commands**: exact commands to build, test, lint, format
 - **Domain model**: read GLOSSARY.md first when it exists; its terms are the names the model uses. Then types/structs with attributes, relationships, and requirement traceability
@@ -234,7 +234,7 @@ Copy [templates/preflight.md](templates/preflight.md) to the workspace as `PREFL
 
 ### Phase 5 — Implement (autopilot)
 
-Work through TASKS.md session by session: the orchestrator runs a per-task subagent loop, one fresh-context subagent per task, driven by the on-disk TASKS.md checklist. The constitution is enforced on every change; discovery is classified by severity. Read [autopilot.md](autopilot.md) before starting.
+Work through TASKS.md session by session: the main thread runs a per-task subagent loop, one fresh-context subagent per task, driven by the on-disk TASKS.md checklist. The constitution is enforced on every change; discovery is classified by severity. Read [autopilot.md](autopilot.md) before starting.
 
 ### Phase 6 — Integrate
 

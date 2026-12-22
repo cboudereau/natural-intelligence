@@ -197,8 +197,8 @@ The marketplace entry tracks the default branch, so the marketplace repository n
 
 ### 2.5.0
 
-- `ni:implementer`: new agent; executes one closed task from a plan workspace (red, green, refactor, verify, check off, commit) on `sonnet` by default, returns `done` / `blocked: <question>` / `gap: <adr slug>` plus evidence, and never asks the user — ambiguity goes back to the orchestrator.
-- `plan`: autopilot Phase 5 spawns `ni:implementer` per task (the agent file owns the per-task contract); on `blocked`, the orchestrator answers and resumes the same implementer where SendMessage is available, re-spawn as fallback.
+- `ni:implementer`: new agent; executes one closed task from a plan workspace (red, green, refactor, verify, check off, commit) on `sonnet` by default, returns `done` / `blocked: <question>` / `gap: <adr slug>` plus evidence, and never asks the user — ambiguity goes back to the main thread.
+- `plan`: autopilot Phase 5 spawns `ni:implementer` per task (the agent file owns the per-task contract); on `blocked`, the main thread answers and resumes the same implementer where SendMessage is available, re-spawn as fallback.
 
 ### 2.4.1
 
