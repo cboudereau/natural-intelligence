@@ -188,6 +188,11 @@ Users only get an update when `version` in `.claude-plugin/plugin.json` changes.
 
 The marketplace entry tracks the default branch, so the marketplace repository needs no change for a release.
 
+### 2.8.0
+
+- `ni:orchestrator`: removed; it only shipped in 2.7.0. Orchestrating sessions is the job of a separate application, Sawyer. The plugin ships skills and their worker agents, and works without it.
+- `plan`, `ni:implementer`: the main thread runs the autopilot loop and answers `blocked`; no orchestrator role any more.
+
 ### 2.6.0
 
 - `code-review`: every review ends with a verdict line. `bug`, `risk`, and own threads still open are mandatory; `nit` and `q` are optional. `approve` when nothing mandatory is left, `changes required` with the list otherwise.
